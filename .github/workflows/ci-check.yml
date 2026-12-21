@@ -1,17 +1,21 @@
 name: ✅ Docs & Markdown CI Check
+
 on:
-pull_request:
-branches: [main]
-push:
-branches: [main]
+  pull_request:
+    branches: [main, pull-req]
+  push:
+    branches: [main, pull-req]
+
 jobs:
-markdown-lint:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout Repository
-uses: actions/checkout@v4
-• name: Check Markdown Formatting
-uses: DavidAnson/markdownlint-cli2-action@v19
-with:
-globs: '**/*.md'
-continue-on-error: true
+  markdown-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Markdown Formatting
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: '**/*.md'
+        continue-on-error: true
+
