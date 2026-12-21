@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-• name: 💬 Need Coding Help or Have a Question? / কোডিং সাহায্য প্রয়োজন?
-url: https://discord.gg/YOUR-INVITE-LINK
-about: Ask general questions, get debugging help, or chat with mentors in our dev-community Discord server instead of opening an issue.
-• name: 👥 Join Our Facebook Community / ফেসবুক গ্রুপে যুক্ত হোন
-url: https://facebook.com/groups/YOUR-GROUP-LINK
-about: Stay updated on free webinars, hackathons, and dev-community announcements.
+  - name: 💬 Need Coding Help or Have a Question? / কোডিং সাহায্য প্রয়োজন?
+    url: https://discord.gg/YOUR-INVITE-LINK
+    about: Ask general questions, get debugging help, or chat with mentors in our dev-community Discord server instead of opening an issue.
+  - name: 👥 Join Our Facebook Community / ফেসবুক গ্রুপে যুক্ত হোন
+    url: https://facebook.com/groups/YOUR-GROUP-LINK
+    about: Stay updated on free webinars, hackathons, and dev-community announcements.
