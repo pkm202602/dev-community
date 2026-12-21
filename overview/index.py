@@ -17,16 +17,12 @@ DESCRIPTIONS = {
 'ci-check.yml': 'GitHub Action that checks Markdown formatting on PRs',
 'update-overview.yml': 'GitHub Action that auto-updates the overview folder on commit',
 'tree.md': 'Auto-generated ASCII directory tree updated on every commit',
-'README.yml': 'Auto-generated YAML metadata overview of the repository',
 'index.py': 'Python script to generate overview files and display terminal summary',
 }
 def generate_tree(dir_path='.', prefix=''):
 lines = []
 entries = sorted(os.listdir(dir_path))
 entries = [e for e in entries if e not in IGNORED_DIRS]
-
-Sort directories first, then files
-
 dirs = [e for e in entries if os.path.isdir(os.path.join(dir_path, e))]
 files = [e for e in entries if not os.path.isdir(os.path.join(dir_path, e))]
 sorted_entries = dirs + files
@@ -39,7 +35,11 @@ if os.path.isdir(full_path):
     extension = '    ' if is_last else '│   '
     lines.extend(generate_tree(full_path, prefix + extension))
 else:
-    desc = DESCRIPTIONS.get(entry, '')
+    desc = (
+        'Auto-generated Markdown repository dashboard'
+        if full_path.replace('\\', '/') == './overview/README.md'
+        else DESCRIPTIONS.get(entry, '')
+    )
     line_text = f"{prefix}{connector}{entry}"
     if desc:
         padding = max(2, 42 - len(line_text))
@@ -76,20 +76,37 @@ f"text\n{tree_str}\n\n"
 with open('overview/tree.md', 'w', encoding='utf-8') as f:
 f.write(tree_md_content)
 
-2. Write overview/README.yml
+2. Write overview/README.md (Auto-renders in GitHub when viewing overview/)
 
-files_yaml = '\n'.join([f"  - path: "{p}"\n    description: "{DESCRIPTIONS.get(os.path.basename(p), 'Repository file')}"" for p in file_list])
-readme_yml_content = (
-f"repository:\n"
-f"  name: "{repo_name}"\n"
-f"  last_updated: "{timestamp}"\n"
-f"  stats:\n"
-f"    total_directories: {total_dirs}\n"
-f"    total_files: {total_files}\n"
-f"files:\n{files_yaml}\n"
+table_rows = []
+for p in file_list:
+desc = (
+'Auto-generated Markdown repository dashboard'
+if p == 'overview/README.md'
+else DESCRIPTIONS.get(os.path.basename(p), 'Repository file')
 )
-with open('overview/README.yml', 'w', encoding='utf-8') as f:
-f.write(readme_yml_content)
+table_rows.append(f"| {p} | {desc} |")
+table_str = '\n'.join(table_rows)
+readme_md_content = (
+f"# 📊 Repository Overview: {repo_name}\n\n"
+f"> This dashboard is automatically generated and updated on every commit by overview/index.py.\n\n"
+f"## 📈 Quick Stats\n\n"
+f"| Metric | Value |\n"
+f"| :--- | :--- |\n"
+f"| Last Updated | {timestamp} |\n"
+f"| Total Folders | {total_dirs} |\n"
+f"| Total Files | {total_files} |\n\n"
+f"---\n\n"
+f"## 🗂️ Complete File Index\n\n"
+f"| File Path | Purpose / Description |\n"
+f"| :--- | :--- |\n"
+f"{table_str}\n\n"
+f"---\n\n"
+f"## 🌳 Live Directory Tree\n\n"
+f"text\n{tree_str}\n\n"
+)
+with open('overview/README.md', 'w', encoding='utf-8') as f:
+f.write(readme_md_content)
 
 3. Print live overview in VS Code terminal
 
@@ -100,6 +117,6 @@ print(f"📊 Stats: {total_dirs} Folders | {total_files} Files")
 print("=" * 60)
 print(tree_str)
 print("=" * 60)
-print("✅ Successfully updated overview/tree.md and overview/README.yml!\n")
+print("✅ Successfully updated overview/tree.md and overview/README.md!\n")
 if name == 'main':
 main()
