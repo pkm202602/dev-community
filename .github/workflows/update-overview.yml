@@ -13,15 +13,15 @@ runs-on: ubuntu-latest
 steps:
 - name: Checkout Repository
 uses: actions/checkout@v4
-• 
+
 name: Set up Python
 uses: actions/setup-python@v5
 with:
 python-version: '3.12'
-• 
+
 name: Run Overview Generator Script
 run: python overview/index.py
-• 
+
 name: Commit & Push Updated Overview Files
 run: |
 git config --local user.email "github-actions[bot]@users.noreply.github.com"
