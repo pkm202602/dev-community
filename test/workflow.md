@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
     %% Triggers
     Start([Developer Activity in dev-community]) --> Event{{GitHub Event Trigger}}
@@ -26,3 +27,4 @@ flowchart TD
     CICheck --> MergeReady{{Checks Pass?}}
     MergeReady -->|Yes| Ready([Ready for Review & Merge])
     MergeReady -->|No| FixPR([Fix Formatting & Push Again])
+```
