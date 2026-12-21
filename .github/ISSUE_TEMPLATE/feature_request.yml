@@ -1,0 +1,52 @@
+name: 💡 Feature Request
+description: Suggest a new feature or improvement for dev-community / নতুন ফিচার বা উন্নতির প্রস্তাব দিন
+title: "[FEAT]: "
+labels: ["enhancement"]
+body:
+• type: markdown
+attributes:
+value: |
+Have an idea to make dev-community better? Share your proposal below!
+(প্রজেক্টটি আরও উন্নত করার কোনো ধারণা থাকলে নিচে শেয়ার করুন!)
+• type: dropdown
+id: category
+attributes:
+label: 📂 Feature Category / ফিচারের ধরন
+options:
+- UI / UX Improvement
+- New Functionality / Backend
+- Documentation / Bengali Translation
+- Performance / Code Refactor
+- Other
+validations:
+required: true
+• type: textarea
+id: problem
+attributes:
+label: 🎯 Problem Statement / এটি কোন সমস্যার সমাধান করবে
+description: Is your feature request related to a problem? Describe what is missing or frustrating.
+placeholder: I'm always frustrated when...
+validations:
+required: true
+• type: textarea
+id: solution
+attributes:
+label: 🛠️ Proposed Solution / প্রস্তাবিত সমাধান
+description: Describe how you think this feature should work or look.
+placeholder: Add a button/module that allows users to...
+validations:
+required: true
+• type: textarea
+id: context
+attributes:
+label: 📎 Additional Context or Mockups / অতিরিক্ত তথ্য বা ডিজাইন
+description: Add any Figma links, wireframes, or reference examples here.
+validations:
+required: false
+• type: checkboxes
+id: contribution
+attributes:
+label: 🙋‍♂️ Implementation / আপনি কি এটি তৈরি করতে চান?
+options:
+- label: Yes, I would love to build this feature and submit a Pull Request! (আমি নিজেই এটি তৈরি করতে চাই)
+required: false
