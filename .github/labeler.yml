@@ -21,3 +21,7 @@ backend:
 		• '*.js'
 		• '*.ts'
 		• '*.php'
+overview:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'overview/**'
