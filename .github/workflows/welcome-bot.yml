@@ -1,0 +1,28 @@
+name: 👋 First-Time Contributor Welcome Bot
+on:
+issues:
+types: [opened]
+pull_request_target:
+types: [opened]
+permissions:
+issues: write
+pull-requests: write
+jobs:
+welcome:
+runs-on: ubuntu-latest
+steps:
+- name: Greet First-Time Contributor
+uses: actions/first-interaction@v1
+with:
+repo-token: ${{ secrets.GITHUB_TOKEN }}
+issue-message: |
+👋 Welcome to dev-community! / ডেভ-কমিউনিটিতে স্বাগতম!
+    Thank you for opening your very first issue! A maintainer will review it shortly.  
+    *(আপনার প্রথম ইস্যু ওপেন করার জন্য ধন্যবাদ! আমাদের একজন মেইনটেইনার শীঘ্রই এটি দেখবেন।)*
+    
+    💬 Need live help or want to chat with fellow builders? Join our **Discord Server**!
+  pr-message: |
+    🎉 **Congrats on opening your first Pull Request with dev-community!**  
+    *(আমাদের কমিউনিটিতে আপনার প্রথম পুল রিকোয়েস্ট (PR) জমা দেওয়ার জন্য অভিনন্দন!)*
+    
+    A maintainer will review your changes soon. Once merged, don't forget to claim your **Open-Source Contributor** role on our Discord! 🚀
