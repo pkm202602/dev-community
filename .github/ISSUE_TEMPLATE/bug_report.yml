@@ -1,0 +1,73 @@
+name: 🐛 Bug Report
+description: Report a bug or error in dev-community / সমস্যা বা এরর রিপোর্ট করুন
+title: "[BUG]: "
+labels: ["bug", "triage"]
+body:
+• type: markdown
+attributes:
+value: |
+Thanks for taking the time to report a bug to dev-community! Please fill out the details below so maintainers can reproduce and fix it quickly.
+(সমস্যাটি রিপোর্ট করার জন্য ধন্যবাদ! দ্রুত সমাধানের জন্য নিচের তথ্যগুলো পূরণ করুন।)
+• type: textarea
+id: description
+attributes:
+label: 🐛 Bug Description / সমস্যার বিবরণ
+description: A clear and concise description of what the bug is.
+placeholder: Tell us what happened...
+validations:
+required: true
+• type: textarea
+id: reproduce
+attributes:
+label: 🔁 Steps to Reproduce / কীভাবে সমস্যাটি দেখা যায়
+description: List the exact steps to trigger this bug.
+value: |
+1. Go to '...'
+2. Click on '...'
+3. Scroll down to '...'
+4. See error
+validations:
+required: true
+• type: textarea
+id: expected
+attributes:
+label: ✅ Expected Behavior / প্রত্যাশিত ফলাফল
+description: What did you expect to happen instead?
+placeholder: Describe what should happen normally...
+validations:
+required: true
+• type: dropdown
+id: os
+attributes:
+label: 💻 Operating System / অপারেটিং সিস্টেম
+options:
+- Windows
+- Linux (Ubuntu / Debian / Arch)
+- macOS
+- Android / iOS
+- Other
+validations:
+required: true
+• type: input
+id: browser-runtime
+attributes:
+label: 🌐 Browser or Runtime Version / ব্রাউজার বা রানটাইম
+description: e.g., Chrome 131, Firefox, Node.js v22, Python 3.12
+placeholder: Chrome 131 / Node.js v22
+validations:
+required: false
+• type: textarea
+id: logs-screenshots
+attributes:
+label: 📸 Screenshots or Error Logs / স্ক্রিনশট বা এরর লগ
+description: Drag and drop screenshots here, or paste console error logs (they will be formatted automatically).
+render: shell
+validations:
+required: false
+• type: checkboxes
+id: contribution
+attributes:
+label: 🙋‍♂️ Contributor Interest / আপনি কি এটি সমাধান করতে চান?
+options:
+- label: Yes, please assign this issue to me! (আমি এই সমস্যাটি সমাধান করতে চাই)
+required: false
