@@ -6,11 +6,11 @@ Please include a summary of the changes and which issue is fixed.
 
 ## 🔄 Type of Change / পরিবর্তনের ধরন
 
-• [ ] 🐛 Bug fix (non-breaking change which fixes an issue)
-• [ ] ✨ New feature (non-breaking change which adds functionality)
-• [ ] 📚 Documentation update (README, comments, or guides)
-• [ ] 🎨 UI/Styling improvement
-• [ ] ⚙️ GitHub Actions / Automation update
+-  [ ] 🐛 Bug fix (non-breaking change which fixes an issue)
+-  [ ] ✨ New feature (non-breaking change which adds functionality)
+-  [ ] 📚 Documentation update (README, comments, or guides)
+-  [ ] 🎨 UI/Styling improvement
+-  [ ] ⚙️ GitHub Actions / Automation update
 
 ## 🧪 How Has This Been Tested? / কীভাবে টেস্ট করা হয়েছে
 
